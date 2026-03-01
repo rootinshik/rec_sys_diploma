@@ -1,0 +1,53 @@
+[project]
+name = "rec-sys-diploma"
+version = "0.1.0"
+description = "Двухуровневая рекомендательная система (recall → rerank) для Amazon Books"
+requires-python = ">=3.10"
+dependencies = [
+    # Данные
+    "pandas>=2.0",
+    "polars>=1.0",
+    "pyarrow>=14.0",
+    # ML
+    "torch>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "implicit>=0.7",
+    "faiss-cpu>=1.7",
+    # Текстовые эмбеддинги
+    "transformers>=4.36",
+    "sentence-transformers>=2.2",
+    "einops>=0.7",
+    # Эксперименты
+    "mlflow>=2.10",
+    "optuna>=3.5",
+    # Визуализация
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    # Ноутбуки
+    "jupyterlab>=4.0",
+    "ipywidgets>=8.0",
+    # Сервис
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "streamlit>=1.30",
+    "requests>=2.31",
+    # Утилиты
+    "tqdm>=4.66",
+    "ruff>=0.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
