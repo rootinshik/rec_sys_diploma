@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Установка uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Установка зависимостей (рантайм + dev)
+        run: uv sync --group dev
+
+      - name: Линтер ruff
+        run: uv run ruff check src/ tests/
+
+      - name: Проверка форматирования
+        run: uv run ruff format --check src/ tests/
+
+      - name: Тесты pytest
+        run: uv run pytest -v

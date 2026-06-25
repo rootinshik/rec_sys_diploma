@@ -1,5 +1,5 @@
 # Данные и артефакты
-data/
+/data/
 artifacts/
 mlruns/
 
@@ -9,6 +9,9 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+
+# Ruff
+.ruff_cache
 
 # Виртуальное окружение
 .venv/
@@ -28,3 +31,10 @@ Thumbs.db
 
 # Переменные окружения
 .env
+
+# Claude
+.claude
+
+docs
+
+uv.lock

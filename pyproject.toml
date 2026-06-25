@@ -31,11 +31,11 @@ dependencies = [
     # Сервис
     "fastapi>=0.110",
     "uvicorn>=0.27",
-    "streamlit>=1.30",
     "requests>=2.31",
     # Утилиты
     "tqdm>=4.66",
     "ruff>=0.3",
+    "aiohttp>=3.13.5",
 ]
 
 [tool.ruff]
@@ -45,9 +45,24 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
+
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "locust>=2.44.4",
+    "pytest>=8.0",
+]

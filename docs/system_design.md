@@ -82,15 +82,15 @@ Amazon Books содержит явные рейтинги 1–5 звёзд. Си
 ## 2. Разбивка данных и обучение
 
 **Global split-by-timepoint** для всех моделей. Временные точки T_val и T_test
-определяются как 80-й и 90-й квантили `timestamp` по всему датасету:
+определяются как 70-й и 80-й квантили `timestamp` по всему датасету:
 
 ```mermaid
 flowchart LR
     subgraph "Global split-by-timepoint"
         direction LR
-        TRAIN["train (~80%) timestamp < T_val"]
+        TRAIN["train (~70%) timestamp < T_val"]
         VAL["val (~10%) T_val <= timestamp < T_test"]
-        TEST["test (~10%) timestamp >= T_test"]
+        TEST["test (~20%) timestamp >= T_test"]
     end
     TRAIN --> VAL --> TEST
 ```
